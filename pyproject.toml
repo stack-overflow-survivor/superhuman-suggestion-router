@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "suggestion-router-evals"
+version = "0.1.0"
+description = "Routes inline writing suggestions by quality, preference, latency, and cost with regression evals in Python"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.scripts]
+suggestion-router = "suggestion_router.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
