@@ -15,6 +15,16 @@ Inline writing help earns trust only when each suggestion is worth the interrupt
 * **Edge cases planted**: Code snippets, names, numbers, legal wording, tone conflict, stale context, protected technical terms, low value nits, preference conflicts across surfaces
 * **Success measure**: Accept rate, annoyance rate, protected term violations, quality score, latency, cost per 1000 suggestions, and suppression precision
 
+## Visual Demo
+
+![Animated workflow from writing context to a show, suppress, or defer decision](docs/demo.gif)
+
+| View | What Happens |
+| --- | --- |
+| Current problem | Inline suggestions can help, annoy, or damage protected terms when every candidate is shown from one model tier |
+| What I built | Preference memory, protected term guardrails, latency and cost budgets, tier routing, and regression evaluation with preference pair export |
+| Result | Synthetic fixture accept rate reached 83.5 percent with 12.7 percent annoyance and zero protected term violations |
+
 ## System Architecture
 
 ```text
