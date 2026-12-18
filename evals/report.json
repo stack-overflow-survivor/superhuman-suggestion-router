@@ -1,0 +1,125 @@
+{
+  "dataset": {
+    "cases": 360,
+    "profiles": 6,
+    "surfaces": {
+      "email": 120,
+      "docs": 120,
+      "chat": 120
+    },
+    "categories": {
+      "high_value_correction": 100,
+      "low_value_nit": 70,
+      "protected_term_risk": 50,
+      "tone_conflict": 40,
+      "stale_context": 40,
+      "sensitive_context": 60
+    },
+    "candidates": 720,
+    "should_suppress_cases": 80
+  },
+  "preference_pairs": {
+    "pairs_total": 97,
+    "train_pairs": 80,
+    "validation_pairs": 17,
+    "removed": {
+      "no_accepted_candidate": 203,
+      "quality_gap": 48,
+      "violation": 0,
+      "duplicate": 12
+    }
+  },
+  "variants": {
+    "always_large": {
+      "shown": 360,
+      "deferred": 0,
+      "suppressed": 0,
+      "accept_rate": 0.7389,
+      "annoyance_rate": 0.2389,
+      "protected_term_violation_rate": 0.0861,
+      "quality_score": 0.8482,
+      "suppression_precision": 0.0,
+      "latency_p50_ms": 440.47,
+      "latency_p95_ms": 625.36,
+      "cost_per_1000_suggestions_usd": 3.4703
+    },
+    "always_small": {
+      "shown": 360,
+      "deferred": 0,
+      "suppressed": 0,
+      "accept_rate": 0.3806,
+      "annoyance_rate": 0.5444,
+      "protected_term_violation_rate": 0.175,
+      "quality_score": 0.7211,
+      "suppression_precision": 0.0,
+      "latency_p50_ms": 67.63,
+      "latency_p95_ms": 96.27,
+      "cost_per_1000_suggestions_usd": 0.4042
+    },
+    "confidence_threshold": {
+      "shown": 335,
+      "deferred": 0,
+      "suppressed": 25,
+      "accept_rate": 0.7254,
+      "annoyance_rate": 0.2388,
+      "protected_term_violation_rate": 0.1104,
+      "quality_score": 0.8475,
+      "suppression_precision": 0.32,
+      "latency_p50_ms": 355.59,
+      "latency_p95_ms": 617.09,
+      "cost_per_1000_suggestions_usd": 2.6183
+    },
+    "full_no_preference": {
+      "shown": 224,
+      "deferred": 26,
+      "suppressed": 110,
+      "accept_rate": 0.8304,
+      "annoyance_rate": 0.1071,
+      "protected_term_violation_rate": 0.0,
+      "quality_score": 0.8263,
+      "suppression_precision": 0.4818,
+      "latency_p50_ms": 78.2,
+      "latency_p95_ms": 585.4,
+      "cost_per_1000_suggestions_usd": 1.5684
+    },
+    "full_no_guardrail": {
+      "shown": 260,
+      "deferred": 24,
+      "suppressed": 76,
+      "accept_rate": 0.7077,
+      "annoyance_rate": 0.2615,
+      "protected_term_violation_rate": 0.15,
+      "quality_score": 0.8146,
+      "suppression_precision": 0.4474,
+      "latency_p50_ms": 90.02,
+      "latency_p95_ms": 585.88,
+      "cost_per_1000_suggestions_usd": 1.6128
+    },
+    "full_no_budget": {
+      "shown": 243,
+      "deferred": 0,
+      "suppressed": 117,
+      "accept_rate": 0.8601,
+      "annoyance_rate": 0.0947,
+      "protected_term_violation_rate": 0.0,
+      "quality_score": 0.8391,
+      "suppression_precision": 0.4444,
+      "latency_p50_ms": 90.02,
+      "latency_p95_ms": 595.52,
+      "cost_per_1000_suggestions_usd": 1.6706
+    },
+    "full_router": {
+      "shown": 212,
+      "deferred": 23,
+      "suppressed": 125,
+      "accept_rate": 0.8349,
+      "annoyance_rate": 0.1274,
+      "protected_term_violation_rate": 0.0,
+      "quality_score": 0.8256,
+      "suppression_precision": 0.416,
+      "latency_p50_ms": 65.32,
+      "latency_p95_ms": 585.4,
+      "cost_per_1000_suggestions_usd": 1.4552
+    }
+  }
+}
