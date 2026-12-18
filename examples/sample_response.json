@@ -1,0 +1,27 @@
+{
+  "case_id": "case_0020",
+  "policy": "full_router",
+  "action": "show",
+  "tier": "large",
+  "candidate_text": "Revised grammar suggestion from the large tier keeping Q3 forecast intact.",
+  "reasons": [
+    "Tone matches the user preference profile.",
+    "Preference memory favors this edit type for the profile.",
+    "small tier: Protected term guardrail blocked the candidate.",
+    "Utility clears the profile aware show threshold within budget."
+  ],
+  "utility": 1.2339,
+  "latency_ms": 328.15,
+  "cost_usd": 0.002482,
+  "surface": "docs",
+  "profile_id": "formal_writer",
+  "category": "protected_term_risk",
+  "tool_trace": [
+    "load_preference_profile",
+    "check_guardrails",
+    "score_candidates",
+    "apply_budgets",
+    "decision:show"
+  ],
+  "router_latency_ms": 0.14
+}
