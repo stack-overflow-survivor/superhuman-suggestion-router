@@ -1,0 +1,6 @@
+{"annoyance_sensitivity": 0.85, "history_accept": {"clarity": 14, "grammar": 11, "shorten": 18}, "history_dismiss": {"expand": 16, "formality": 9, "tone": 7}, "preferred_tone": "direct", "profile_id": "concise_operator"}
+{"annoyance_sensitivity": 0.55, "history_accept": {"clarity": 10, "formality": 17, "grammar": 15}, "history_dismiss": {"shorten": 8, "tone": 6}, "preferred_tone": "formal", "profile_id": "formal_writer"}
+{"annoyance_sensitivity": 0.45, "history_accept": {"clarity": 12, "expand": 9, "tone": 16}, "history_dismiss": {"formality": 8, "shorten": 11}, "preferred_tone": "warm", "profile_id": "warm_manager"}
+{"annoyance_sensitivity": 0.75, "history_accept": {"clarity": 18, "grammar": 12, "shorten": 10}, "history_dismiss": {"expand": 13, "tone": 10}, "preferred_tone": "technical", "profile_id": "technical_lead"}
+{"annoyance_sensitivity": 0.65, "history_accept": {"grammar": 9, "shorten": 15, "tone": 8}, "history_dismiss": {"expand": 7, "formality": 17}, "preferred_tone": "casual", "profile_id": "casual_founder"}
+{"annoyance_sensitivity": 0.7, "history_accept": {"clarity": 16, "formality": 8, "grammar": 14}, "history_dismiss": {"expand": 9, "tone": 12}, "preferred_tone": "precise", "profile_id": "careful_analyst"}
