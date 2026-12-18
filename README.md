@@ -1,8 +1,19 @@
-# Suggestion Router
+# Superhuman Suggestion Router
 
 Routes inline writing suggestions by quality, preference, latency, and cost, then measures accept rate, annoyance, and suppression quality.
 
-Status: Working prototype. Stack: Python, SQLite, FastAPI optional.
+**Status:** Working prototype | **Stack:** Python, SQLite, FastAPI optional | **Run:** `PYTHONPATH=src python3 -m suggestion_router.cli --case-id case_0020`
+
+[Problem](#problem-and-use-case) · [Architecture](#system-architecture) · [Capabilities](#core-capabilities) · [Quickstart](#quickstart) · [Benchmarks](#benchmarks-and-evaluation) · [Limits](#limits-and-next-steps)
+
+## Problem And Use Case
+
+Inline writing help earns trust only when each suggestion is worth the interruption. A large model can write a better edit and still lose money and attention when the edit is minor, late, or wrong for the user voice. The routing decision therefore matters as much as generation quality.
+
+* **Primary user**: Engineers and product teams shipping inline writing assistance across email, docs, and chat
+* **Decision supported**: Whether to show a suggestion, suppress it, defer it, or route it to a small fast tier or a large slow tier
+* **Edge cases planted**: Code snippets, names, numbers, legal wording, tone conflict, stale context, protected technical terms, low value nits, preference conflicts across surfaces
+* **Success measure**: Accept rate, annoyance rate, protected term violations, quality score, latency, cost per 1000 suggestions, and suppression precision
 
 ## System Architecture
 
@@ -45,6 +56,15 @@ The router treats showing a suggestion as a product decision with a cost. A corr
 * **Preference pair export**: Accepted versus dismissed suggestions become chosen and rejected pairs with quality filters, deduplication, and a train validation split.
 * **Regression suite**: Baselines and ablations report accept rate, annoyance rate, violation rate, quality, latency, cost, and suppression precision.
 
+## Failure Modes And Guardrails
+
+* **Helpful edit at the wrong moment**: Annoyance rate is measured beside accept rate so volume alone cannot win
+* **Protected term rewrite**: Guardrails block suggestions that alter names, numbers, code, or protected technical terms
+* **Preference overfitting**: Preference memory is ablated in the benchmark, and the current fixture does not prove a clear win
+* **Latency budget breach**: Tier choice carries explicit latency and cost budgets per decision
+* **Stale context suggestion**: Context freshness feeds the show, suppress, or defer decision
+* **Preference pair contamination**: Pair export removes protected term violations, duplicates, and low quality pairs before split
+
 ## Tech Stack
 
 | Layer | Choice | Reason |
@@ -65,8 +85,8 @@ Python 3.11 or later. No API key and no network access are required for the core
 ### Local Setup
 
 ```bash
-git clone https://github.com/stack-overflow-survivor/suggestion-router-evals.git
-cd suggestion-router-evals
+git clone https://github.com/stack-overflow-survivor/superhuman-suggestion-router.git
+cd superhuman-suggestion-router
 python3 data/generate_fixtures.py
 PYTHONPATH=src python3 -m unittest discover -s tests
 python3 evals/run_benchmark.py
@@ -137,3 +157,15 @@ suggestion_router_evals/
     sample_response.json
   tests/
 ```
+
+## Limits And Next Steps
+
+* **Synthetic labels**: Cases and outcome labels are planted, so scores prove routing logic rather than real user impact
+* **No model training claim**: Preference pairs are exported for post training, and no model was fine tuned inside this repo
+* **Suppression quality**: Suppression precision near 42 percent shows acceptable suggestions still get hidden too often
+* **Next step one**: Calibrate show thresholds by surface and edit type with held out preference profiles
+* **Next step two**: Add online experiment guardrails for annoyance, dismissal streaks, and protected term incidents
+
+Built by Aravind Kumar. More systems at github.com/stack-overflow-survivor
+
+Part of a public AI engineering portfolio covering serving, agents, retrieval, and evaluation.
